@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Studio Name | Short-Form Video Editing</title>
+<meta name="description" content="High-retention short-form video editing for TikTok, Reels and Shorts. Delivered in 24 to 48 hours.">
+<!--
+  ============================================================
+  QUICK EDIT GUIDE (search for these in the file)
+  ------------------------------------------------------------
+  1. ORDER LINK:   edit ORDER_LINK in the <script> at the bottom.
+                   Every "Book Now" / "Order" button uses it.
+  2. BRAND NAME:   search "Your Studio Name" and replace (nav, title, footer).
+  3. HANDLE/LINK:  search "@yourhandle" and replace in the footer.
+  4. PRICES:       search "PACKAGES" and edit the three cards.
+  5. SAMPLES:      search "SWAP SAMPLE" to drop in your own image/video.
+  6. OFFER:        if you sell thumbnails or websites instead, edit the
+                   hero, packages and FAQ text. Layout stays the same.
+  ============================================================
+-->
+<style>
+:root{
+  --bg:#0d0e14;
+  --surface:#161823;
+  --surface-2:#1e2030;
+  --line:#2a2d42;
+  --text:#f2f3f8;
+  --muted:#9ea2bb;
+  --accent:#8f6bff;
+  --accent-hi:#a98bff;
+  --hot:#ff5c8a;
+  --radius:14px;
+  --font:"Avenir Next","Segoe UI","Helvetica Neue",Inter,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-hi);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:96px 0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800;max-width:18ch}
+.lede{color:var(--muted);font-size:1.1rem;max-width:52ch;margin-top:14px}
+
+/* Buttons */
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 28px;border:2px solid transparent;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 28px -8px rgba(143,107,255,.7)}
+.btn-primary:hover{background:var(--accent-hi);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent-hi);transform:translateY(-2px)}
+.btn-sm{padding:9px 20px;font-size:.92rem}
+
+/* Nav */
+header{position:sticky;top:0;z-index:50;background:rgba(13,14,20,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none}
+.links{display:flex;align-items:center;gap:28px}
+.links a:not(.btn){text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;transition:color .15s}
+.links a:not(.btn):hover{color:var(--text)}
+
+/* Hero */
+.hero{padding:104px 0 88px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-180px;top:-200px;background:radial-gradient(circle,rgba(143,107,255,.28),transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:600;margin-bottom:28px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(255,92,138,.2)}
+.hero h1{font-size:clamp(2.6rem,7.5vw,5.4rem);font-weight:900;max-width:14ch}
+.hero .lede{font-size:1.2rem;margin-top:22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.proof{margin-top:44px;color:var(--muted);font-size:.95rem}
+
+/* Portfolio */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.sample{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.sample:hover{transform:translateY(-5px);border-color:var(--accent)}
+.frame{aspect-ratio:9/12;position:relative;display:grid;place-items:center;overflow:hidden}
+.frame.a{background:linear-gradient(155deg,#3b2a8f,#8f6bff 55%,#ff5c8a)}
+.frame.b{background:linear-gradient(155deg,#0e4a5c,#2fb6c9 60%,#8f6bff)}
+.frame.c{background:linear-gradient(155deg,#5c1b3a,#ff5c8a 60%,#ffb36b)}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.sample .meta{padding:18px 20px}
+.sample h3{font-size:1.1rem;letter-spacing:-.01em}
+.sample p{color:var(--muted);font-size:.93rem;margin-top:4px}
+
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;display:flex;flex-direction:column;position:relative;transition:transform .2s ease}
+.plan:hover{transform:translateY(-4px)}
+.plan.pop{background:var(--surface-2);border:2px solid var(--accent);box-shadow:0 20px 60px -24px rgba(143,107,255,.65)}
+.tag{position:absolute;top:-14px;left:28px;background:var(--hot);color:#fff;font-weight:800;font-size:.82rem;padding:5px 14px;border-radius:999px}
+.plan h3{font-size:1.25rem}
+.price{font-size:3rem;font-weight:900;letter-spacing:-.04em;margin:12px 0 4px}
+.plan .sub{color:var(--muted);font-size:.93rem;margin-bottom:22px}
+.plan ul{list-style:none;display:grid;gap:12px;margin-bottom:30px;flex:1}
+.plan li{padding-left:28px;position:relative;font-size:.97rem}
+.plan li::before{content:"";position:absolute;left:0;top:.35em;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.plan li::after{content:"";position:absolute;left:5px;top:.55em;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.plan .btn{text-align:center}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.step{padding:32px 32px 0 0}
+.step + .step{padding-left:32px;border-left:1px solid var(--line)}
+.n{font-size:3.4rem;font-weight:900;letter-spacing:-.05em;color:var(--accent-hi);line-height:1}
+.step h3{font-size:1.3rem;margin:14px 0 8px}
+.step p{color:var(--muted)}
+
+/* FAQ */
+.faq{max-width:760px;margin-top:40px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:700;font-size:1.08rem;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;font-weight:400;color:var(--accent-hi);transition:transform .2s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 40px 24px 0}
+
+/* Final CTA + footer */
+.final{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:56px 36px;text-align:center}
+.final h2{margin-inline:auto}
+.final .btn{margin-top:28px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.95rem;margin-top:96px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{color:var(--text);font-weight:600}
+
+@media (max-width:860px){
+  section{padding:72px 0}
+  .grid-3,.price-grid,.steps{grid-template-columns:1fr}
+  .step,.step + .step{padding:28px 0;border-left:0}
+  .step + .step{border-top:1px solid var(--line)}
+  .links a:not(.btn){display:none}
+  .frame{aspect-ratio:16/11}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top">Your Studio Name</a>
+    <div class="links">
+      <a href="#samples">Samples</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" data-order href="#pricing">Book Now</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> Delivered in 24 to 48 hours</div>
+    <h1>Edits that keep viewers watching.</h1>
+    <p class="lede">Fast, punchy short-form video editing for TikTok, Reels and Shorts. Tight cuts, sharp captions and hooks built to hold attention past the first three seconds.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" data-order href="#pricing">Book Your Edit</a>
+      <a class="btn btn-ghost" href="#samples">See samples</a>
+    </div>
+    <p class="proof">Built for content creators, gaming channels and small businesses.</p>
+  </div>
+</section>
+
+<!-- PORTFOLIO / SAMPLES -->
+<section id="samples">
+  <div class="wrap">
+    <h2>Recent work</h2>
+    <p class="lede">A look at the style: fast pacing, clean captions, zero filler.</p>
+
+    <div class="grid-3">
+
+      <!-- SWAP SAMPLE 1:
+           Delete the <div class="play"> line, then add ONE of these inside the .frame:
+           Image: <img src="images/sample1.jpg" alt="Short-form edit sample 1">
+           Video: <video src="videos/sample1.mp4" controls muted playsinline preload="metadata"></video>
+           (Upload the files to your GitHub repo in an images/ or videos/ folder.)
+           For YouTube, replace the whole .frame content with an iframe embed. -->
+      <article class="sample">
+        <div class="frame a"><div class="play"></div></div>
+        <div class="meta"><h3>Gaming highlight reel</h3><p>Hook, fast cuts and caption pops.</p></div>
+      </article>
+
+      <!-- SWAP SAMPLE 2: same steps as above, use images/sample2.jpg or videos/sample2.mp4 -->
+      <article class="sample">
+        <div class="frame b"><div class="play"></div></div>
+        <div class="meta"><h3>Talking-head Reel</h3><p>Jump cuts, subtitles and b-roll.</p></div>
+      </article>
+
+      <!-- SWAP SAMPLE 3: same steps as above, use images/sample3.jpg or videos/sample3.mp4 -->
+      <article class="sample">
+        <div class="frame c"><div class="play"></div></div>
+        <div class="meta"><h3>Product promo Short</h3><p>Clean pacing built to convert.</p></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES & PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pick your package</h2>
+    <p class="lede">Simple, upfront pricing. No hidden fees.</p>
+
+    <!-- PACKAGES: edit prices and bullet points below -->
+    <div class="price-grid">
+
+      <article class="plan">
+        <h3>Starter</h3>
+        <div class="price">₱300</div>
+        <p class="sub">One short video, done right.</p>
+        <ul>
+          <li>1 video, up to 60 seconds</li>
+          <li>Cuts, pacing and basic captions</li>
+          <li>1 round of revisions</li>
+          <li>Delivered in 48 hours</li>
+        </ul>
+        <a class="btn btn-ghost" data-order href="#">Order This Package</a>
+      </article>
+
+      <article class="plan pop">
+        <span class="tag">Most popular</span>
+        <h3>Standard</h3>
+        <div class="price">₱750</div>
+        <p class="sub">Best value for steady posting.</p>
+        <ul>
+          <li>3 videos, up to 60 seconds each</li>
+          <li>Animated captions, music and sound effects</li>
+          <li>Hook-focused openings</li>
+          <li>2 rounds of revisions</li>
+          <li>Delivered in 24 to 48 hours</li>
+        </ul>
+        <a class="btn btn-primary" data-order href="#">Order This Package</a>
+      </article>
+
+      <article class="plan">
+        <h3>Bundle</h3>
+        <div class="price">₱1,800</div>
+        <p class="sub">A full month of content, handled.</p>
+        <ul>
+          <li>10 videos, up to 60 seconds each</li>
+          <li>Everything in Standard</li>
+          <li>Consistent branded style</li>
+          <li>Priority queue</li>
+          <li>Unlimited minor tweaks</li>
+        </ul>
+        <a class="btn btn-ghost" data-order href="#">Order This Package</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <h2>Three steps. That's it.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Submit details</h3>
+        <p>Fill out the order form with your footage link, style notes and any references.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Fast delivery and revisions</h3>
+        <p>Get your first cut within 24 to 48 hours. Request tweaks and I'll turn them around quickly.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Final files</h3>
+        <p>Approve it and receive clean, full-quality files ready to post.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions, answered</h2>
+    <div class="faq">
+      <details>
+        <summary>How many revisions do I get?</summary>
+        <p>Starter includes 1 round, Standard includes 2, and Bundle includes unlimited minor tweaks. A round covers any changes to the first cut.</p>
+      </details>
+      <details>
+        <summary>How and when do I pay?</summary>
+        <p>Payment is confirmed after you submit your order form, before editing starts. You'll get the available payment options when I reply to your order.</p>
+      </details>
+      <details>
+        <summary>How will I receive my files?</summary>
+        <p>Final videos are delivered through a download link (Google Drive or similar) in full quality, ready for TikTok, Reels and Shorts.</p>
+      </details>
+      <details>
+        <summary>What do I need to send?</summary>
+        <p>A link to your raw footage, a short note on the style you want and any reference videos you like. The more detail, the closer the first cut.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Ready to level up your content?</h2>
+      <p class="lede" style="margin-inline:auto">Send your footage and get a scroll-stopping edit back in 24 to 48 hours.</p>
+      <a class="btn btn-primary" data-order href="#pricing">Book Now</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr">2026</span> Your Studio Name</span>
+    <span>Find me: <a href="#" data-order>@yourhandle</a> · <a data-order href="#">Contact / Order</a></span>
+  </div>
+</footer>
+
+<script>
+  // ORDER LINK: paste your Tally, Google Form, Ko-fi, Discord or Messenger link here.
+  var ORDER_LINK = "https://YOUR-ORDER-LINK-HERE";
+
+  document.querySelectorAll("[data-order]").forEach(function(el){
+    el.setAttribute("href", ORDER_LINK);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener");
+  });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
